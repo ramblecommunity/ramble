@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Creative Directory — Ramble, Newcastle</title>
+  <meta name="description" content="A directory of Newcastle's independent creatives: musicians, visual artists and more, gathered by Ramble.">
+  <meta name="theme-color" content="#ebe8e4">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Creative Directory — Ramble, Newcastle">
+  <meta property="og:description" content="A directory of Newcastle's independent creatives, gathered by Ramble.">
+  <meta property="og:image" content="assets/brand/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/brand/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/brand/favicon-180.png">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <a class="brand-mark" href="index.html" aria-label="Ramble home">
+      <img src="assets/brand/logo.png" alt="Ramble" width="1200" height="1079">
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="directory.html" aria-current="page">Directory</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="https://www.instagram.com/ramble2300_/" rel="noopener">Instagram</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <div class="page-intro">
+      <h1>Creative Directory</h1>
+      <p>Musicians, painters, makers and more from Newcastle and beyond. A growing list of the people who make our creative community what it is.</p>
+    </div>
+
+    <section class="section" aria-label="Artists">
+      <div class="filters">
+        <div class="chips" id="chips" role="group" aria-label="Filter by discipline"></div>
+        <div class="search">
+          <label for="search" class="visually-hidden">Search artists</label>
+          <input type="search" id="search" placeholder="Search by name, discipline or place…" autocomplete="off">
+        </div>
+      </div>
+      <p class="results-count" id="count" aria-live="polite"></p>
+      <!-- Cards are built from data/artists.json by js/directory.js -->
+      <div class="cards" id="cards"></div>
+      <noscript><p>The directory needs JavaScript to load artist profiles.</p></noscript>
+
+      <div class="cta-strip">
+        <p>Are you a Newcastle creative? We'd love to hear from you.</p>
+        <a class="btn" href="contact.html?type=directory">Join the directory</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="inner">
+      <img src="assets/brand/logo.png" alt="" width="1200" height="1079" loading="lazy">
+      <p>Ramble · Newcastle, NSW · Volunteer-led and community-run</p>
+      <nav aria-label="Footer">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="contact.html">Get involved</a></li>
+          <li><a href="https://www.instagram.com/ramble2300_/" rel="noopener">@ramble2300_</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="js/directory.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact &amp; Submissions — Ramble, Newcastle</title>
+  <meta name="description" content="Join the Ramble creative directory, perform, propose a workshop, collaborate or just say hello.">
+  <meta name="theme-color" content="#ebe8e4">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Contact &amp; Submissions — Ramble, Newcastle">
+  <meta property="og:description" content="Join the directory, perform, propose a workshop, collaborate or just say hello.">
+  <meta property="og:image" content="assets/brand/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/brand/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/brand/favicon-180.png">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <a class="brand-mark" href="index.html" aria-label="Ramble home">
+      <img src="assets/brand/logo.png" alt="Ramble" width="1200" height="1079">
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="directory.html">Directory</a></li>
+        <li><a href="contact.html" aria-current="page">Contact</a></li>
+        <li><a href="https://www.instagram.com/ramble2300_/" rel="noopener">Instagram</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <div class="page-intro">
+      <h1>Say hello</h1>
+      <p>Whether you make music, paint, run workshops or just love being in a room full of creative people, we'd love to hear from you.</p>
+    </div>
+
+    <section class="section contact-layout">
+      <div>
+        <p class="results-count" id="options-label">What would you like to do?</p>
+        <ul class="options" aria-labelledby="options-label">
+          <li><button type="button" data-type="directory" aria-pressed="false"><span>Join the directory<span class="desc">Get listed in the Creative Directory</span></span></button></li>
+          <li><button type="button" data-type="perform" aria-pressed="false"><span>Perform at a Ramble event<span class="desc">Musicians and performers</span></span></button></li>
+          <li><button type="button" data-type="workshop" aria-pressed="false"><span>Propose a workshop<span class="desc">Share a skill with the community</span></span></button></li>
+          <li><button type="button" data-type="collaboration" aria-pressed="false"><span>Collaborate<span class="desc">Artists, venues and creative partners</span></span></button></li>
+          <li><button type="button" data-type="general" aria-pressed="false"><span>General enquiry<span class="desc">Anything else</span></span></button></li>
+        </ul>
+      </div>
+
+      <!--
+        FORM ENDPOINT — TODO
+        The Ramble Gmail isn't connected yet. When it is, create a free Formspree form
+        (or similar) that delivers to the Ramble Gmail and replace YOUR_FORM_ID below.
+        Until then the form shows a friendly message instead of sending.
+      -->
+      <form class="contact-form" id="contact-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST" data-endpoint-ready="false" novalidate>
+        <div class="field">
+          <label for="type">I'm getting in touch about <span class="req" aria-hidden="true">*</span></label>
+          <select id="type" name="enquiry_type" required>
+            <option value="directory">Joining the directory</option>
+            <option value="perform">Performing at a Ramble event</option>
+            <option value="workshop">Proposing a workshop</option>
+            <option value="collaboration">Collaboration</option>
+            <option value="general" selected>General enquiry</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="name">Your name <span class="req" aria-hidden="true">*</span></label>
+          <input id="name" name="name" type="text" autocomplete="name" required>
+        </div>
+
+        <div class="field">
+          <label for="email">Email <span class="req" aria-hidden="true">*</span></label>
+          <input id="email" name="email" type="email" autocomplete="email" required>
+        </div>
+
+        <div class="field">
+          <label for="social">Instagram or website <span class="hint">(optional)</span></label>
+          <input id="social" name="social" type="text" placeholder="@yourhandle">
+        </div>
+
+        <div class="field" data-show-for="directory">
+          <label for="disciplines">What do you make? <span class="hint">(e.g. singer-songwriter, painter, photographer)</span></label>
+          <input id="disciplines" name="disciplines" type="text">
+        </div>
+
+        <div class="field">
+          <label for="message">Tell us a little more <span class="req" aria-hidden="true">*</span></label>
+          <textarea id="message" name="message" required></textarea>
+        </div>
+
+        <fieldset data-show-for="directory">
+          <legend>Publishing consent <span class="hint">(for directory listings)</span></legend>
+          <label class="check"><input type="checkbox" name="consent_profile" value="yes"> <span>I'm happy for Ramble to publish my profile (name, disciplines and bio) in the Creative Directory.</span></label>
+          <label class="check"><input type="checkbox" name="consent_photos" value="yes"> <span>I'm happy for Ramble to publish photos of me or my work.</span></label>
+          <label class="check"><input type="checkbox" name="consent_contact" value="yes"> <span>I'm happy for my contact details / links to be shown publicly on my profile.</span></label>
+        </fieldset>
+
+        <!-- Honeypot spam trap -->
+        <div class="visually-hidden" aria-hidden="true">
+          <label for="website">Leave this empty</label>
+          <input id="website" name="_gotcha" type="text" tabindex="-1" autocomplete="off">
+        </div>
+
+        <div>
+          <button class="btn" type="submit">Send</button>
+        </div>
+        <p class="form-note" id="form-status" role="status" aria-live="polite"></p>
+        <p class="form-note">We only use your details to reply and, with your consent, to prepare your directory profile. Nothing is published without your OK.</p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="inner">
+      <img src="assets/brand/logo.png" alt="" width="1200" height="1079" loading="lazy">
+      <p>Ramble · Newcastle, NSW · Volunteer-led and community-run</p>
+      <nav aria-label="Footer">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="directory.html">Creative Directory</a></li>
+          <li><a href="https://www.instagram.com/ramble2300_/" rel="noopener">@ramble2300_</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="js/contact.js" defer></script>
+</body>
+</html>

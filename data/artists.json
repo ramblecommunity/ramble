@@ -1,0 +1,77 @@
+{
+  "_comment": "Creative Directory. One block per artist. status: draft-pending-consent shows a 'Draft, awaiting artist consent' badge. Change to 'published' once the artist agrees.",
+  "artists": [
+    {
+      "name": "Tilli Kay",
+      "handle": "@tillikay",
+      "status": "draft-pending-consent",
+      "disciplines": [
+        "Singer-songwriter",
+        "Guitarist"
+      ],
+      "bio": "Tilli Kay is an indie singer-songwriter and guitarist from Sydney's Northern Beaches, blending honest, vulnerable songwriting with a guitar-driven sound. She performed at RAMBLE001, Ramble's first gathering at Extraction Café in Newcastle East, including her song “I Dare You”.",
+      "location": "",
+      "photo": "assets/img/artists/tilli-kay",
+      "photoAlt": "Black and white photo of Tilli Kay backstage with her guitar slung on her back.",
+      "links": [
+        {
+          "label": "Linktree",
+          "url": "https://linktr.ee/tillikay"
+        },
+        {
+          "label": "Instagram",
+          "url": "https://www.instagram.com/tillikay/"
+        }
+      ],
+      "contact": "Via Instagram"
+    },
+    {
+      "name": "Louis A.",
+      "handle": "@louflowermountain",
+      "status": "draft-pending-consent",
+      "disciplines": [
+        "Singer-songwriter"
+      ],
+      "bio": "Louis A. is the solo project of Louis Abell, a singer-songwriter whose music is the culmination of a 20-year journey through music, life and memory. His new single is “Think I Pass”.",
+      "location": "",
+      "photo": "assets/img/artists/louis-a",
+      "photoAlt": "Louis A. singing into a microphone and playing guitar in front of a pink-lit curtain.",
+      "links": [
+        {
+          "label": "Linktree",
+          "url": "https://linktr.ee/Louis.A"
+        },
+        {
+          "label": "Instagram",
+          "url": "https://www.instagram.com/louflowermountain/"
+        }
+      ],
+      "contact": "Via Instagram",
+      "photoHiWidth": 605
+    },
+    {
+      "name": "Hannah Bernadette",
+      "handle": "@hannahbernadette_art",
+      "status": "draft-pending-consent",
+      "disciplines": [
+        "Painter",
+        "Visual artist"
+      ],
+      "bio": "Hannah Bernadette is a painter based on Awabakal Country in Newcastle, making large abstract paintings. She exhibited two of her paintings at RAMBLE001, and has an upcoming solo show in April 2027 at Michael Reid Northern Beaches.",
+      "location": "Awabakal / Newcastle",
+      "photo": "assets/img/artists/hannah-bernadette",
+      "photoAlt": "Hannah Bernadette kneeling on a studio floor painting a large blue-green canvas, with large abstract paintings on the brick wall behind her.",
+      "links": [
+        {
+          "label": "Website",
+          "url": "https://www.hannahbernadette.com/"
+        },
+        {
+          "label": "Instagram",
+          "url": "https://www.instagram.com/hannahbernadette_art/"
+        }
+      ],
+      "contact": "Via Instagram or her website"
+    }
+  ]
+}
