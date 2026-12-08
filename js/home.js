@@ -71,8 +71,27 @@
     return btn;
   }
 
+
+  // On narrow phones, move the pinned about card out of the collage and
+  // into #mobile-lead so it sits directly under the site header.
+  function placeAbout() {
+    const lead = document.getElementById('mobile-lead');
+    const about = document.querySelector('.tile.about');
+    if (!lead || !about) return;
+    const mobile = window.matchMedia('(max-width: 600px)');
+    const place = () => {
+      if (mobile.matches) lead.append(about);
+      else if (about.parentElement !== root) root.prepend(about);
+    };
+    if (!placeAbout.bound) {
+      mobile.addEventListener('change', place);
+      placeAbout.bound = true;
+    }
+    place();
+  }
+
   function render(item, i) {
-    const tile = el('div', 'tile' + (item.type === 'note' ? ' note' : '') + (item.size === 'wide' ? ' wide' : ''));
+    const tile = el('div', 'tile' + (item.type === 'note' ? ' note' : '') + (item.size === 'wide' ? ' wide' : '') + (item._pin === 'about' ? ' about' : ''));
     const fig = el('figure');
     const media = el('div', 'media');
 
@@ -108,15 +127,16 @@
     return tile;
   }
 
-  fetch('data/home.json')
+  fetch('data/home.json?v=20261208c')
     .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(data => {
       root.innerHTML = '';
       const list = [];
-      if (data.about) list.push(data.about);
+      if (data.about) list.push(Object.assign({}, data.about, { _pin: 'about' }));
       if (data.opening) list.push(data.opening);
       (data.items || []).forEach(item => list.push(item));
       list.forEach((item, i) => root.append(render(item, i)));
+      placeAbout();
     })
     .catch(err => console.error('Could not load data/home.json', err));
 })();
