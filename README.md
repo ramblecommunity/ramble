@@ -40,7 +40,10 @@ From this folder run `python3 -m http.server 8000`, then open http://localhost:8
    - `"caption"`: optional small caption under the image
    - `"link"`: optional Instagram link
    - `"type"`: `"image"`, `"note"` (a text card on paper) or `"video"`
-   - `"size": "wide"` makes an item span the full width (used for the reel).
+   - `"size": "wide"` makes an item span both columns (the full row). Landscape photos use the full row; the landscape reel is slightly narrower so it does not dominate the page.
+   - For a video, also set `"src"` to the mp4, `"poster"` to a still image, and `"audio": true` if it
+     has sound. Videos autoplay muted, loop, and show a Mute/Unmute button when `"audio"` is true.
+     Only one video plays with sound at a time. Do not re-encode clips; a lossless faststart remux is enough.
 3. Two cards are pinned and must stay where they are (do not move, reorder or restyle them):
    - `"about"`: the Ramble intro note. Always first — top-left on desktop, at the top on phones.
    - `"opening"`: the RAMBLE001 photo of three people stacking hands on the couch. Always second —

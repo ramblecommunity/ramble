@@ -1,5 +1,5 @@
 {
-  "_comment": "Homepage collage. The about card and the opening photo are pinned: they always render first (about top-left, opening photo top-right on desktop; about then the photo on phones) and must not be moved or reordered. Put swaps and new posts only in \"items\", which show after them, left to right then down (2 per row on desktop, 1 per row on phones). Put an artist's text card directly before their photos. type: image | note | video. size: wide = a full-width row (used for the landscape reel).",
+  "_comment": "Homepage collage. The about card and the opening photo are pinned: they always render first (about top-left, opening photo top-right on desktop; about then the photo on phones) and must not be moved or reordered. Put swaps and new posts only in \"items\", which show after them, left to right then down (2 per row on desktop, 1 per row on phones). Put an artist's text card directly before their photos. type: image | note | video. size: wide = a full-width row (used for the landscape reel). audio: true shows a mute/unmute button on a video.",
   "about": {
     "type": "note",
     "src": "assets/img/ramble001-note-about",
@@ -20,6 +20,26 @@
     },
     {
       "type": "image",
+      "src": "assets/img/louis-a-guitar",
+      "alt": "Louis A. playing a classical guitar in front of a white curtain, wearing a red t-shirt.",
+      "caption": "RAMBLE001"
+    },
+    {
+      "type": "image",
+      "src": "assets/img/louis-a-smile",
+      "size": "wide",
+      "widths": [
+        600,
+        1200,
+        2400
+      ],
+      "width": 2400,
+      "height": 1528,
+      "alt": "Louis A. smiling in a red Floodlights t-shirt against a white backdrop.",
+      "caption": "RAMBLE001"
+    },
+    {
+      "type": "image",
       "src": "assets/img/ramble001-tape-deck",
       "alt": "A vintage reel-to-reel tape deck glowing under a warm lamp in a dark room.",
       "caption": "RAMBLE001"
@@ -29,6 +49,16 @@
       "src": "assets/img/ramble001-pedals",
       "alt": "Guitar effects pedals, coiled cables and a microphone on a patterned rug beside a stone wall.",
       "caption": "RAMBLE001"
+    },
+    {
+      "type": "video",
+      "src": "assets/video/ramble001-reel-1.mp4",
+      "poster": "assets/video/ramble001-reel-1-poster.webp",
+      "audio": true,
+      "alt": "A short film from RAMBLE001: two friends sitting together on a bench, and a vintage tape deck.",
+      "caption": "RAMBLE001",
+      "width": 540,
+      "height": 720
     },
     {
       "type": "note",
@@ -42,9 +72,41 @@
       "caption": "Paintings by Hannah Bernadette at RAMBLE001"
     },
     {
+      "type": "video",
+      "src": "assets/video/ramble001-reel-2.mp4",
+      "poster": "assets/video/ramble001-reel-2-poster.webp",
+      "audio": true,
+      "alt": "A short film from RAMBLE001: the cafe being set up, then a close-up of a guitar.",
+      "caption": "RAMBLE001",
+      "width": 540,
+      "height": 720
+    },
+    {
       "type": "note",
       "src": "assets/img/ramble001-note-tilli-kay",
       "alt": "Text on textured paper: Tilli Kay. An indie singer-songwriter from Sydney's Northern Beaches, blending honest, vulnerable songwriting with a guitar-driven sound."
+    },
+    {
+      "type": "image",
+      "src": "assets/img/tilli-kay-portrait",
+      "alt": "Tilli Kay seated in front of a white backdrop, with auburn hair and a black halter top.",
+      "caption": "RAMBLE001"
+    },
+    {
+      "type": "image",
+      "src": "assets/img/tilli-kay-guitar",
+      "alt": "Tilli Kay singing into a microphone and playing a butterscotch Telecaster in front of a white curtain.",
+      "caption": "RAMBLE001"
+    },
+    {
+      "type": "video",
+      "src": "assets/video/ramble001-reel-3.mp4",
+      "poster": "assets/video/ramble001-reel-3-poster.webp",
+      "audio": true,
+      "alt": "A short film from RAMBLE001: the audience, and Tilli Kay playing on stage.",
+      "caption": "RAMBLE001",
+      "width": 540,
+      "height": 720
     },
     {
       "type": "video",

@@ -7,16 +7,19 @@
 
   function picture(item, eager) {
     const pic = el('picture');
+    const widths = item.widths || [600, 1200];
     const webp = el('source');
     webp.type = 'image/webp';
-    webp.srcset = `${item.src}-600.webp 600w, ${item.src}-1200.webp 1200w`;
-    webp.sizes = item.size === 'wide' ? '(min-width: 601px) 860px, 100vw' : '(min-width: 601px) 50vw, 100vw';
+    webp.srcset = widths.map(w => `${item.src}-${w}.webp ${w}w`).join(', ');
+    const wideImage = item.size === 'wide';
+    webp.sizes = wideImage ? '(min-width: 601px) 1140px, 100vw' : '(min-width: 601px) 50vw, 100vw';
     const img = el('img');
-    img.src = `${item.src}-600.jpg`;
-    img.srcset = `${item.src}-600.jpg 600w, ${item.src}-1200.jpg 1200w`;
+    img.src = `${item.src}-${widths[0]}.jpg`;
+    img.srcset = widths.map(w => `${item.src}-${w}.jpg ${w}w`).join(', ');
     img.sizes = webp.sizes;
     img.alt = item.alt || '';
-    img.width = 2160; img.height = 2700;
+    img.width = item.width || 2160;
+    img.height = item.height || 2700;
     img.loading = eager ? 'eager' : 'lazy';
     img.decoding = 'async';
     pic.append(webp, img);
@@ -37,6 +40,37 @@
     return cap;
   }
 
+
+  function syncSoundButton(btn, muted) {
+    btn.setAttribute('aria-pressed', String(!muted));
+    btn.textContent = muted ? 'Unmute' : 'Mute';
+    btn.setAttribute('aria-label', muted ? 'Unmute video' : 'Mute video');
+  }
+
+  // One accessible mute/unmute button per video with sound. Only one video plays with sound at a time.
+  function soundButton(video) {
+    const btn = el('button', 'video-sound');
+    btn.type = 'button';
+    syncSoundButton(btn, true);
+    btn.addEventListener('click', () => {
+      const turnOn = video.muted;
+      if (turnOn) {
+        root.querySelectorAll('video').forEach(other => {
+          if (other === video) return;
+          other.muted = true;
+          const otherBtn = other.parentElement && other.parentElement.querySelector('.video-sound');
+          if (otherBtn) syncSoundButton(otherBtn, true);
+        });
+        video.muted = false;
+        video.play().catch(() => {});
+      } else {
+        video.muted = true;
+      }
+      syncSoundButton(btn, video.muted);
+    });
+    return btn;
+  }
+
   function render(item, i) {
     const tile = el('div', 'tile' + (item.type === 'note' ? ' note' : '') + (item.size === 'wide' ? ' wide' : ''));
     const fig = el('figure');
@@ -46,15 +80,18 @@
       const v = el('video');
       v.muted = true; v.loop = true; v.playsInline = true;
       v.setAttribute('muted', ''); v.setAttribute('playsinline', '');
-      v.preload = 'none';
-      v.poster = item.poster;
+      v.preload = 'metadata';
+      if (item.poster) v.poster = item.poster;
       v.setAttribute('aria-label', item.alt || 'Video');
+      if (item.width) v.width = item.width;
+      if (item.height) v.height = item.height;
       const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       v.autoplay = !reduce;
       if (!reduce) v.setAttribute('autoplay', '');
       const src = el('source'); src.src = item.src; src.type = 'video/mp4';
       v.append(src);
       media.append(v);
+      if (item.audio) media.append(soundButton(v));
     } else {
       const pic = picture(item, i < 2);
       if (item.link && item.type === 'image') {
