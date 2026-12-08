@@ -10,7 +10,7 @@
     const webp = el('source');
     webp.type = 'image/webp';
     webp.srcset = `${item.src}-600.webp 600w, ${item.src}-1200.webp 1200w`;
-    webp.sizes = item.size === 'wide' ? '(min-width: 900px) 860px, 100vw' : '(min-width: 601px) 33vw, 100vw';
+    webp.sizes = item.size === 'wide' ? '(min-width: 601px) 860px, 100vw' : '(min-width: 601px) 50vw, 100vw';
     const img = el('img');
     img.src = `${item.src}-600.jpg`;
     img.srcset = `${item.src}-600.jpg 600w, ${item.src}-1200.jpg 1200w`;
@@ -75,7 +75,11 @@
     .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(data => {
       root.innerHTML = '';
-      data.items.forEach((item, i) => root.append(render(item, i)));
+      const list = [];
+      if (data.about) list.push(data.about);
+      if (data.opening) list.push(data.opening);
+      (data.items || []).forEach(item => list.push(item));
+      list.forEach((item, i) => root.append(render(item, i)));
     })
     .catch(err => console.error('Could not load data/home.json', err));
 })();

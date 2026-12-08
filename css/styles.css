@@ -115,11 +115,12 @@ a:hover { color: var(--crimson); }
 .section-head p { margin: 0; font-family: var(--mono); font-size: 0.88rem; letter-spacing: 0.05em; color: var(--ink-soft); text-transform: uppercase; }
 
 /* ---------- Collage (ordered grid, left-to-right then down) ----------
-   DOM order = data/home.json order. CSS grid places items row by row, so an
-   intro card always appears before (never below or after) the photos that follow it. */
+   The pinned about card is always first. Remaining items follow data/home.json
+   order. CSS grid places items row by row (2 columns on desktop, 1 on phones),
+   so an intro card always appears before (never below or after) the photos that follow it. */
 .collage {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   grid-auto-flow: row;
   gap: clamp(18px, 2.4vw, 36px) clamp(12px, 1.8vw, 26px);
   align-items: start;

@@ -15,7 +15,7 @@ js/home.js          Builds the collage from data/home.json
 js/mouth.js         Mouth "chomp" animation (skipped for reduced motion)
 js/directory.js     Builds directory cards from data/artists.json, filters, search
 js/contact.js       Enquiry-type buttons, shows directory consent options, form handling
-data/home.json      Homepage collage items (one block per image/note/video)
+data/home.json      Homepage collage: pinned about card, pinned opening photo, then reorderable items
 data/artists.json   Directory profiles (one block per artist)
 assets/brand/       Logo (cut-out PNG), logo layers for the animation, paper texture, favicons, OG image
 assets/fonts/       Self-hosted fonts (Instrument Serif, Newsreader, Courier Prime)
@@ -34,15 +34,20 @@ From this folder run `python3 -m http.server 8000`, then open http://localhost:8
 1. Export the photo at 600px and 1200px wide, as WebP and JPG, into `assets/img/`, named like
    `my-photo-600.webp`, `my-photo-1200.webp`, `my-photo-600.jpg`, `my-photo-1200.jpg`.
    (Any image tool works; on a Mac, Preview can resize and export.)
-2. Open `data/home.json` and copy an existing block in `"items"`. Change:
+2. Open `data/home.json` and copy an existing block in `"items"` (not the pinned `"about"` or `"opening"` cards). Change:
    - `"src"`: the path without the size suffix, e.g. `"assets/img/my-photo"`
    - `"alt"`: a short description of the image (for screen readers and SEO)
    - `"caption"`: optional small caption under the image
    - `"link"`: optional Instagram link
    - `"type"`: `"image"`, `"note"` (a text card on paper) or `"video"`
    - `"size": "wide"` makes an item span the full width (used for the reel).
-3. The order in the file is the order on the page: left to right, then down (3 per row on desktop,
-   1 per row on phones). An artist's text card goes directly before the photos of that artist or their work.
+3. Two cards are pinned and must stay where they are (do not move, reorder or restyle them):
+   - `"about"`: the Ramble intro note. Always first — top-left on desktop, at the top on phones.
+   - `"opening"`: the RAMBLE001 photo of three people stacking hands on the couch. Always second —
+     top-right on desktop, directly under the about card on phones.
+   The order of `"items"` is the order of everything after those two: left to right, then down
+   (2 per row on desktop, 1 per row on phones). An artist's text card goes directly before the
+   photos of that artist or their work.
 
 ### Swap a homepage image
 
@@ -53,8 +58,10 @@ From this folder run `python3 -m http.server 8000`, then open http://localhost:8
 2. If you give the new image a different name instead, change that block's `"src"` in `data/home.json`
    to the new path without the `-600`/`-1200` suffix.
 3. Update `"alt"` (and `"caption"` if there is one) so they describe the new image.
-4. To reorder, cut and paste whole blocks inside `"items"`. To remove an item, delete its block.
-   Keep an artist's text card directly before their photos.
+4. To reorder, cut and paste whole blocks inside `"items"`. To remove an item, delete its block
+   in `"items"` only — you can leave the image files in `assets/img/` in case they're wanted later.
+   Keep an artist's text card directly before their photos. Swaps and reorders only affect `"items"`;
+   leave the pinned `"about"` and `"opening"` cards where they are.
 
 ## Add an artist to the directory
 
