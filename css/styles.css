@@ -262,8 +262,6 @@ fieldset { border: 0; margin: 0; padding: 0; display: grid; gap: 10px; }
   .cards { grid-template-columns: repeat(2, 1fr); }
   .contact-layout { grid-template-columns: 1fr; }
 }
-.mobile-lead { display: none; }
-
 @media (max-width: 600px) {
   body { font-size: 1.05rem; }
   /* phones: single column, Instagram-feed style, posts run edge to edge */
@@ -274,22 +272,6 @@ fieldset { border: 0; margin: 0; padding: 0; display: grid; gap: 10px; }
   .site-nav a { font-size: 0.8rem; }
   .site-nav ul { gap: 12px; flex-wrap: nowrap; }
   .brand-mark { width: 62px; }
-  /* About card sits directly under the header. The large mouth hero moves below the journal. */
-  main { display: flex; flex-direction: column; }
-  .mobile-lead { order: 1; }
-  .section { order: 2; }
-  .hero { order: 3; }
-  .mobile-lead:not(:empty) { display: block; margin-bottom: 36px; }
-}
-
-/* Landscape phones: keep the 2-column collage, but start it under the header
-   (hero and the "From the journal" heading move below the grid). */
-@media (max-width: 1024px) and (max-height: 500px) {
-  main { display: flex; flex-direction: column; }
-  .section { order: 1; display: flex; flex-direction: column; }
-  .hero { order: 2; }
-  .section .collage { order: 1; }
-  .section .section-head { order: 2; margin-top: clamp(18px, 3vw, 32px); margin-bottom: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

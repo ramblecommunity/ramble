@@ -1,5 +1,5 @@
 {
-  "_comment": "Homepage collage. The about card and the opening photo are pinned: they always render first (about top-left, opening photo top-right on desktop; about then the photo on phones) and must not be moved or reordered. Put swaps and new posts only in \"items\", which show after them, left to right then down (2 per row on desktop, 1 per row on phones). Put an artist's text card directly before their photos. type: image | note | video. size: wide = a full-width row (used for the landscape reel). audio: true shows a mute/unmute button on a video.",
+  "_comment": "Homepage collage. The tiles are written into index.html (so the page shows without scripts); keep that markup in step with this file. The about card and the opening photo are pinned: they always render first (about top-left, opening photo top-right on desktop; about then the photo on phones) and must not be moved or reordered. Put swaps and new posts only in \"items\", which show after them, left to right then down (2 per row on desktop, 1 per row on phones). Put an artist's text card directly before their photos. type: image | note | video. size: wide = a full-width row (used for the landscape reel). audio: true shows a mute/unmute button on a video.",
   "about": {
     "type": "note",
     "src": "assets/img/ramble001-note-about",

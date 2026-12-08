@@ -47,49 +47,6 @@
     btn.setAttribute('aria-label', muted ? 'Unmute video' : 'Mute video');
   }
 
-  // One accessible mute/unmute button per video with sound. Only one video plays with sound at a time.
-  function soundButton(video) {
-    const btn = el('button', 'video-sound');
-    btn.type = 'button';
-    syncSoundButton(btn, true);
-    btn.addEventListener('click', () => {
-      const turnOn = video.muted;
-      if (turnOn) {
-        root.querySelectorAll('video').forEach(other => {
-          if (other === video) return;
-          other.muted = true;
-          const otherBtn = other.parentElement && other.parentElement.querySelector('.video-sound');
-          if (otherBtn) syncSoundButton(otherBtn, true);
-        });
-        video.muted = false;
-        video.play().catch(() => {});
-      } else {
-        video.muted = true;
-      }
-      syncSoundButton(btn, video.muted);
-    });
-    return btn;
-  }
-
-
-  // On narrow phones, move the pinned about card out of the collage and
-  // into #mobile-lead so it sits directly under the site header.
-  function placeAbout() {
-    const lead = document.getElementById('mobile-lead');
-    const about = document.querySelector('.tile.about');
-    if (!lead || !about) return;
-    const mobile = window.matchMedia('(max-width: 600px)');
-    const place = () => {
-      if (mobile.matches) lead.append(about);
-      else if (about.parentElement !== root) root.prepend(about);
-    };
-    if (!placeAbout.bound) {
-      mobile.addEventListener('change', place);
-      placeAbout.bound = true;
-    }
-    place();
-  }
-
   function render(item, i) {
     const tile = el('div', 'tile' + (item.type === 'note' ? ' note' : '') + (item.size === 'wide' ? ' wide' : '') + (item._pin === 'about' ? ' about' : ''));
     const fig = el('figure');
@@ -110,7 +67,12 @@
       const src = el('source'); src.src = item.src; src.type = 'video/mp4';
       v.append(src);
       media.append(v);
-      if (item.audio) media.append(soundButton(v));
+      if (item.audio) {
+        const btn = el('button', 'video-sound');
+        btn.type = 'button';
+        syncSoundButton(btn, true);
+        media.append(btn);
+      }
     } else {
       const pic = picture(item, i < 2);
       if (item.link && item.type === 'image') {
@@ -127,16 +89,50 @@
     return tile;
   }
 
-  fetch('data/home.json?v=20261208e')
-    .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then(data => {
-      root.innerHTML = '';
-      const list = [];
-      if (data.about) list.push(Object.assign({}, data.about, { _pin: 'about' }));
-      if (data.opening) list.push(data.opening);
-      (data.items || []).forEach(item => list.push(item));
-      list.forEach((item, i) => root.append(render(item, i)));
-      placeAbout();
-    })
-    .catch(err => console.error('Could not load data/home.json', err));
+  // The collage is written into index.html, so it is on screen before any script runs
+  // and stays there if scripts fail. Here we only wire up the video sound buttons.
+  // If the page has no tiles at all (older copy of index.html), build them from data/home.json.
+  function wireSoundButtons() {
+    root.querySelectorAll('.video-sound').forEach(btn => {
+      if (btn.dataset.wired) return;
+      btn.dataset.wired = '1';
+      const video = btn.parentElement && btn.parentElement.querySelector('video');
+      if (!video) return;
+      btn.addEventListener('click', () => {
+        const turnOn = video.muted;
+        if (turnOn) {
+          root.querySelectorAll('video').forEach(other => {
+            if (other === video) return;
+            other.muted = true;
+            const otherBtn = other.parentElement && other.parentElement.querySelector('.video-sound');
+            if (otherBtn) syncSoundButton(otherBtn, true);
+          });
+          video.muted = false;
+          video.play().catch(() => {});
+        } else {
+          video.muted = true;
+        }
+        syncSoundButton(btn, video.muted);
+      });
+    });
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      root.querySelectorAll('video[autoplay]').forEach(v => { v.removeAttribute('autoplay'); v.autoplay = false; v.pause(); });
+    }
+  }
+
+  if (root.querySelector('.tile')) {
+    wireSoundButtons();
+  } else {
+    fetch('data/home.json?v=20261208g')
+      .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(data => {
+        const list = [];
+        if (data.about) list.push(Object.assign({}, data.about, { _pin: 'about' }));
+        if (data.opening) list.push(data.opening);
+        (data.items || []).forEach(item => list.push(item));
+        list.forEach((item, i) => root.append(render(item, i)));
+        wireSoundButtons();
+      })
+      .catch(err => console.error('Could not load data/home.json', err));
+  }
 })();
