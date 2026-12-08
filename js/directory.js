@@ -115,7 +115,7 @@
     });
   }
 
-  fetch('data/artists.json')
+  fetch('data/artists.json?v=20261208d')
     .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(data => { artists = data.artists || []; renderChips(); renderCards(); })
     .catch(err => { console.error('Could not load data/artists.json', err); cardsEl.append(el('p', 'empty', 'The directory could not be loaded.')); });

@@ -127,7 +127,7 @@
     return tile;
   }
 
-  fetch('data/home.json?v=20261208c')
+  fetch('data/home.json?v=20261208d')
     .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(data => {
       root.innerHTML = '';

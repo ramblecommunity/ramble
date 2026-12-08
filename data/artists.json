@@ -15,7 +15,7 @@
       ],
       "location": "",
       "photo": "assets/img/artists/tilli-kay",
-      "photoAlt": "Black and white photo of Tilli Kay backstage with her guitar slung on her back.",
+      "photoAlt": "Tilli Kay singing and playing a Telecaster.",
       "links": [
         {
           "label": "Linktree",
@@ -40,7 +40,7 @@
       ],
       "location": "",
       "photo": "assets/img/artists/louis-a",
-      "photoAlt": "Louis A. singing into a microphone and playing guitar in front of a pink-lit curtain.",
+      "photoAlt": "Louis A. playing classical guitar.",
       "links": [
         {
           "label": "Linktree",
@@ -51,8 +51,7 @@
           "url": "https://www.instagram.com/louflowermountain/"
         }
       ],
-      "contact": "Via Instagram",
-      "photoHiWidth": 605
+      "contact": "Via Instagram"
     },
     {
       "name": "Hannah Bernadette",
