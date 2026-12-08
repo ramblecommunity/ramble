@@ -10,7 +10,7 @@
     const webp = el('source');
     webp.type = 'image/webp';
     webp.srcset = `${item.src}-600.webp 600w, ${item.src}-1200.webp 1200w`;
-    webp.sizes = item.size === 'wide' ? '(min-width: 900px) 860px, 50vw' : '(min-width: 900px) 33vw, 50vw';
+    webp.sizes = item.size === 'wide' ? '(min-width: 900px) 860px, 100vw' : '(min-width: 601px) 33vw, 100vw';
     const img = el('img');
     img.src = `${item.src}-600.jpg`;
     img.srcset = `${item.src}-600.jpg 600w, ${item.src}-1200.jpg 1200w`;

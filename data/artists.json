@@ -1,5 +1,5 @@
 {
-  "_comment": "Creative Directory. One block per artist. status: draft-pending-consent shows a 'Draft, awaiting artist consent' badge. Change to 'published' once the artist agrees.",
+  "_comment": "Creative Directory. One block per artist. bio is a list of paragraphs (the card shows the first, 'Read more' reveals the rest). Bios are about the artist only, normally their own original bio word for word, with no mention of Ramble events. status: draft-pending-consent shows a 'Draft, awaiting artist consent' badge. Change to 'published' once the artist agrees.",
   "artists": [
     {
       "name": "Tilli Kay",
@@ -7,9 +7,12 @@
       "status": "draft-pending-consent",
       "disciplines": [
         "Singer-songwriter",
-        "Guitarist"
+        "Guitarist",
+        "Indie rock"
       ],
-      "bio": "Tilli Kay is an indie singer-songwriter and guitarist from Sydney's Northern Beaches, blending honest, vulnerable songwriting with a guitar-driven sound. She performed at RAMBLE001, Ramble's first gathering at Extraction Café in Newcastle East, including her song “I Dare You”.",
+      "bio": [
+        "Tilli Kay is an indie rock singer-songwriter from Sydney’s Northern Beaches. Her music blends raw lyrics with a guitar-driven sound, drawing inspiration from artists like Angie McMahon, Sam Fender and Kings of Leon. Building her following across Sydney, Tilli immerses herself in live shows backed by her band. Following her debut single Crossroads, landing her on bills with artists like Missy Higgins & Pacific Avenue, Tillis debut has captured the authenticity of her sound and marks the beginning of a growing collection of songs defined by honesty and vulnerability."
+      ],
       "location": "",
       "photo": "assets/img/artists/tilli-kay",
       "photoAlt": "Black and white photo of Tilli Kay backstage with her guitar slung on her back.",
@@ -32,7 +35,9 @@
       "disciplines": [
         "Singer-songwriter"
       ],
-      "bio": "Louis A. is the solo project of Louis Abell, a singer-songwriter whose music is the culmination of a 20-year journey through music, life and memory. His new single is “Think I Pass”.",
+      "bio": [
+        "Louis A. is the solo project from Louis Abell. If you like listening to blood, sweat and tears in waveform this is the place for you. The work you listen to on this page is the result of a 20 year journey through music, life and memory."
+      ],
       "location": "",
       "photo": "assets/img/artists/louis-a",
       "photoAlt": "Louis A. singing into a microphone and playing guitar in front of a pink-lit curtain.",
@@ -57,7 +62,11 @@
         "Painter",
         "Visual artist"
       ],
-      "bio": "Hannah Bernadette is a painter based on Awabakal Country in Newcastle, making large abstract paintings. She exhibited two of her paintings at RAMBLE001, and has an upcoming solo show in April 2027 at Michael Reid Northern Beaches.",
+      "bio": [
+        "Hannah Bernadette is a self taught Australian visual artist based on Awabakal Country (Newcastle), creating large-scale abstract paintings that explore the relationship between the body, emotion and the natural world.",
+        "With a background in physiotherapy, Hannah’s practice is informed by a deep curiosity for the body — its sensations, memory and the ways we experience the world around us.",
+        "Working intuitively with oil, acrylic, charcoal and oil pastel, her paintings are built through layers of movement, colour and gesture. Each work becomes a record of feeling, inviting the viewer to slow down, reconnect and notice what lies beneath the surface."
+      ],
       "location": "Awabakal / Newcastle",
       "photo": "assets/img/artists/hannah-bernadette",
       "photoAlt": "Hannah Bernadette kneeling on a studio floor painting a large blue-green canvas, with large abstract paintings on the brick wall behind her.",

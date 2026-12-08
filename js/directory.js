@@ -35,7 +35,31 @@
       a.disciplines.forEach(d => ul.append(el('li', null, d)));
       body.append(ul);
     }
-    if (a.bio) body.append(el('p', 'bio', a.bio));
+    const paras = bioParas(a);
+    if (paras.length) {
+      const bio = el('div', 'bio');
+      bio.append(el('p', null, paras[0]));
+      if (paras.length > 1) {
+        const more = el('div', 'bio-more');
+        more.id = 'bio-' + (a.name || '').toLowerCase().replace(/[^a-z0-9]+/g, '-');
+        more.hidden = true;
+        paras.slice(1).forEach(t => more.append(el('p', null, t)));
+        bio.append(more);
+        const btn = el('button', 'bio-toggle', 'Read more');
+        btn.type = 'button';
+        btn.setAttribute('aria-expanded', 'false');
+        btn.setAttribute('aria-controls', more.id);
+        btn.addEventListener('click', () => {
+          const open = more.hidden;
+          more.hidden = !open;
+          btn.setAttribute('aria-expanded', String(open));
+          btn.textContent = open ? 'Read less' : 'Read more';
+        });
+        body.append(bio, btn);
+      } else {
+        body.append(bio);
+      }
+    }
 
     const meta = el('dl', 'meta');
     const row = (label, content) => { const w = el('div'); w.append(el('dt', null, label), content); meta.append(w); };
@@ -52,12 +76,18 @@
     return c;
   }
 
+  // bio can be a list of paragraphs, or one string with blank lines between paragraphs.
+  function bioParas(a) {
+    if (Array.isArray(a.bio)) return a.bio.filter(Boolean);
+    return String(a.bio || '').split(/\n\s*\n/).map(t => t.trim()).filter(Boolean);
+  }
+
   function matches(a) {
     const q = (searchEl.value || '').trim().toLowerCase();
     const disc = a.disciplines || [];
     if (activeDiscipline !== 'All' && !disc.includes(activeDiscipline)) return false;
     if (!q) return true;
-    const hay = [a.name, a.handle, a.location, a.bio, ...disc].filter(Boolean).join(' ').toLowerCase();
+    const hay = [a.name, a.handle, a.location, ...bioParas(a), ...disc].filter(Boolean).join(' ').toLowerCase();
     return hay.includes(q);
   }
 

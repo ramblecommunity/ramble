@@ -1,6 +1,11 @@
 {
-  "_comment": "Homepage collage. Add an item by copying one block. type: image | note | video. size: normal | wide (wide spans two columns on desktop). Order here = order on the page.",
+  "_comment": "Homepage collage. Items show in this exact order: left to right, then down (3 per row on desktop, 1 per row on phones). Put an artist's text card directly before their photos. To swap an image, keep the block and change src/alt/caption (see README). type: image | note | video. size: wide = a full-width row (used for the landscape reel).",
   "items": [
+    {
+      "type": "note",
+      "src": "assets/img/ramble001-note-about",
+      "alt": "Text on textured paper: RAMBLE is an independent cultural project born in Newcastle, built around a shared appreciation for music, art and the people behind it. Our intention is to reimagine everyday spaces, creating intimate listening environments that bring people a little closer to the artists and their work."
+    },
     {
       "type": "image",
       "src": "assets/img/ramble001-couch",
@@ -9,15 +14,43 @@
       "link": "https://www.instagram.com/ramble2300_/p/DgW1ExwI9mv/"
     },
     {
-      "type": "note",
-      "src": "assets/img/ramble001-note-about",
-      "alt": "Text on textured paper: RAMBLE is an independent cultural project born in Newcastle, built around a shared appreciation for music, art and the people behind it. Our intention is to reimagine everyday spaces, creating intimate listening environments that bring people a little closer to the artists and their work."
+      "type": "image",
+      "src": "assets/img/ramble001-couch-2",
+      "alt": "Three friends laughing together on a couch at RAMBLE001, drinks and candles on the table in front of them.",
+      "caption": "RAMBLE001"
     },
     {
       "type": "image",
       "src": "assets/img/ramble001-tape-deck",
       "alt": "A vintage reel-to-reel tape deck glowing under a warm lamp in a dark room.",
       "caption": "RAMBLE001"
+    },
+    {
+      "type": "note",
+      "src": "assets/img/ramble001-note-louis-a",
+      "alt": "Text on textured paper: Louis A. The solo project of Louis Abell, whose music is the culmination of a 20-year journey through music, life and memory."
+    },
+    {
+      "type": "image",
+      "src": "assets/img/ramble001-pedals",
+      "alt": "Guitar effects pedals, coiled cables and a microphone on a patterned rug beside a stone wall.",
+      "caption": "RAMBLE001"
+    },
+    {
+      "type": "note",
+      "src": "assets/img/ramble001-note-hannah-bernadette",
+      "alt": "Text on textured paper: Hannah Bernadette. A Newcastle-based visual artist who exhibited two of her paintings within the space."
+    },
+    {
+      "type": "image",
+      "src": "assets/img/ramble001-paintings",
+      "alt": "Two large dark abstract paintings hanging side by side on a white-painted brick wall, with audience members seated below.",
+      "caption": "Paintings by Hannah Bernadette at RAMBLE001"
+    },
+    {
+      "type": "note",
+      "src": "assets/img/ramble001-note-tilli-kay",
+      "alt": "Text on textured paper: Tilli Kay. An indie singer-songwriter from Sydney's Northern Beaches, blending honest, vulnerable songwriting with a guitar-driven sound."
     },
     {
       "type": "video",
@@ -28,39 +61,6 @@
       "caption": "“I Dare You” by Tilli Kay · Mixed & mastered by Sam · Videography by Esky",
       "link": "https://www.instagram.com/ramble2300_/reel/DgcB_47xCks/",
       "linkText": "Watch the full reel on Instagram"
-    },
-    {
-      "type": "note",
-      "src": "assets/img/ramble001-note-tilli-kay",
-      "alt": "Text on textured paper: Tilli Kay. An indie singer-songwriter from Sydney's Northern Beaches, blending honest, vulnerable songwriting with a guitar-driven sound."
-    },
-    {
-      "type": "image",
-      "src": "assets/img/ramble001-pedals",
-      "alt": "Guitar effects pedals, coiled cables and a microphone on a patterned rug beside a stone wall.",
-      "caption": "RAMBLE001"
-    },
-    {
-      "type": "image",
-      "src": "assets/img/ramble001-paintings",
-      "alt": "Two large dark abstract paintings hanging side by side on a white-painted brick wall, with audience members seated below.",
-      "caption": "Paintings by Hannah Bernadette at RAMBLE001"
-    },
-    {
-      "type": "note",
-      "src": "assets/img/ramble001-note-louis-a",
-      "alt": "Text on textured paper: Louis A. The solo project of Louis Abell, whose music is the culmination of a 20-year journey through music, life and memory."
-    },
-    {
-      "type": "note",
-      "src": "assets/img/ramble001-note-hannah-bernadette",
-      "alt": "Text on textured paper: Hannah Bernadette. A Newcastle-based visual artist who exhibited two of her paintings within the space."
-    },
-    {
-      "type": "image",
-      "src": "assets/img/ramble001-couch-2",
-      "alt": "Three friends laughing together on a couch at RAMBLE001, drinks and candles on the table in front of them.",
-      "caption": "RAMBLE001"
     }
   ]
 }

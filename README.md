@@ -1,7 +1,8 @@
 # Ramble website (design prototype)
 
 Static site: plain HTML, CSS and a little vanilla JavaScript. No build step, no frameworks, no paid services.
-Built to go straight onto GitHub Pages later. **This is a Stage 2 design prototype for approval. Nothing has been published.**
+Hosted on GitHub Pages from the dedicated Ramble repo (ramblecommunity/ramble): https://ramblecommunity.github.io/ramble/
+**This is a Stage 2 design prototype for approval.** The directory profiles are drafts awaiting artist consent.
 
 ## Structure
 
@@ -40,7 +41,20 @@ From this folder run `python3 -m http.server 8000`, then open http://localhost:8
    - `"link"`: optional Instagram link
    - `"type"`: `"image"`, `"note"` (a text card on paper) or `"video"`
    - `"size": "wide"` makes an item span the full width (used for the reel).
-3. The order in the file is the order on the page.
+3. The order in the file is the order on the page: left to right, then down (3 per row on desktop,
+   1 per row on phones). An artist's text card goes directly before the photos of that artist or their work.
+
+### Swap a homepage image
+
+1. Export the new image in the same four versions as the old one (600px and 1200px wide, WebP and JPG)
+   with the **same file name**, e.g. `ramble001-pedals-600.webp`, `ramble001-pedals-600.jpg`,
+   `ramble001-pedals-1200.webp`, `ramble001-pedals-1200.jpg`, and overwrite the old files in `assets/img/`.
+   Nothing else needs to change. (If the browser still shows the old image, hard-refresh.)
+2. If you give the new image a different name instead, change that block's `"src"` in `data/home.json`
+   to the new path without the `-600`/`-1200` suffix.
+3. Update `"alt"` (and `"caption"` if there is one) so they describe the new image.
+4. To reorder, cut and paste whole blocks inside `"items"`. To remove an item, delete its block.
+   Keep an artist's text card directly before their photos.
 
 ## Add an artist to the directory
 
@@ -48,9 +62,15 @@ From this folder run `python3 -m http.server 8000`, then open http://localhost:8
    `name-480.webp`, `name-480.jpg`, `name-hi.webp`, `name-hi.jpg`. Use a post image rather than the tiny profile picture.
 2. Open `data/artists.json` and copy an artist block. Fill in name, handle, disciplines, bio, location,
    links and contact preference.
-3. Leave `"status": "draft-pending-consent"` until the artist agrees to be listed. That shows the
+3. **Bios are about the artist only.** Normally use the artist's own original bio, word for word.
+   Don't write bios around Ramble events, and don't mention RAMBLE001 or other Ramble events in a
+   directory bio. (The homepage text cards are different: they come from Ramble's own event posts.)
+4. `"bio"` can be a list of paragraphs, e.g. `"bio": ["First paragraph.", "Second paragraph."]`,
+   or one piece of text. The card shows the first paragraph; if there are more, a "Read more" link
+   reveals the rest. Blank lines in a single text also split it into paragraphs.
+5. Leave `"status": "draft-pending-consent"` until the artist agrees to be listed. That shows the
    "Draft, awaiting artist consent" badge. Change it to `"published"` to remove the badge.
-4. Don't put private contact details (e.g. personal email addresses) in this file.
+6. Don't put private contact details (e.g. personal email addresses) in this file.
 
 ## Contact form
 
