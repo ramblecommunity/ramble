@@ -14,6 +14,12 @@
   <link rel="icon" type="image/png" sizes="32x32" href="assets/brand/favicon-32.png">
   <link rel="apple-touch-icon" href="assets/brand/favicon-180.png">
   <link rel="stylesheet" href="css/styles.css?v=20261208g">
+  <style>
+    #form-status:empty { display: none; }
+    #form-status.is-success, #form-status.is-error { padding: 12px 14px; border: 1px solid var(--line); border-left: 4px solid var(--maroon); background: rgba(255,255,255,0.45); color: var(--ink); }
+    #form-status.is-error { border-left-color: var(--crimson); }
+  </style>
+
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -51,12 +57,10 @@
       </div>
 
       <!--
-        FORM ENDPOINT — TODO
-        The Ramble Gmail isn't connected yet. When it is, create a free Formspree form
-        (or similar) that delivers to the Ramble Gmail and replace YOUR_FORM_ID below.
-        Until then the form shows a friendly message instead of sending.
+        Form submissions go to the Ramble Formspree form, which emails the organisers.
+        js/contact.js sends it with fetch; without JavaScript the browser posts the form directly.
       -->
-      <form class="contact-form" id="contact-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST" data-endpoint-ready="false" novalidate>
+      <form class="contact-form" id="contact-form" action="https://formspree.io/f/mrpkbazo" method="POST" novalidate>
         <div class="field">
           <label for="type">I'm getting in touch about <span class="req" aria-hidden="true">*</span></label>
           <select id="type" name="enquiry_type" required>
@@ -100,6 +104,8 @@
           <label class="check"><input type="checkbox" name="consent_contact" value="yes"> <span>I'm happy for my contact details / links to be shown publicly on my profile.</span></label>
         </fieldset>
 
+        <input type="hidden" name="_subject" value="Ramble website enquiry">
+
         <!-- Honeypot spam trap -->
         <div class="visually-hidden" aria-hidden="true">
           <label for="website">Leave this empty</label>
@@ -129,6 +135,6 @@
     </div>
   </footer>
 
-  <script src="js/contact.js?v=20261208g" defer></script>
+  <script src="js/contact.js?v=20261208h" defer></script>
 </body>
 </html>
