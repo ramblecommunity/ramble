@@ -70,6 +70,8 @@ From this folder run `python3 -m http.server 8000`, then open http://localhost:8
 
 1. Put a card photo in `assets/img/artists/` at 480px wide and a larger size, WebP + JPG, named
    `name-480.webp`, `name-480.jpg`, `name-hi.webp`, `name-hi.jpg`. Use a post image rather than the tiny profile picture.
+   If you replace an artist's photo, give the new files a new name (e.g. `tilli-kay-telecaster-480.jpg`)
+   and point `"photo"` in `data/artists.json` at it. Reusing the old file name can leave visitors seeing the old photo from their browser cache.
 2. Open `data/artists.json` and copy an artist block. Fill in name, handle, disciplines, bio, location,
    links and contact preference.
 3. **Bios are about the artist only.** Normally use the artist's own original bio, word for word.
